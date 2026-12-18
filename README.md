@@ -26,7 +26,7 @@ This mini-project is part of the **SPROuT Day 1: ORGANISE** session, where you l
 
 ## How to start
 
-Get the project as a ZIP file (green **Code** button, then **Download ZIP**) and unzip it, or make your own copy on GitHub with **Use this template**. Then open the folder in RStudio and work through the tasks below with your group.
+Download the project from its [latest release](https://github.com/CUNI-SPRouT/Day1-mini_project/releases/latest): under **Assets**, click **Source code (zip)**, then unzip it. Then open the folder in RStudio and work through the tasks below with your group.
 
 ## 🎯 Objective
 
