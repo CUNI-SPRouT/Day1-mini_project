@@ -16,7 +16,7 @@
 |:---:|:---:|:---:|
 | [![day: 1 of 5](https://img.shields.io/badge/day-1_of_5-1A5E58?style=flat-square&labelColor=1E2A22)](https://cuni-sprout.github.io/day1/) | ![language: R](https://img.shields.io/badge/language-R-226F87?style=flat-square&labelColor=1E2A22&logo=r&logoColor=F3EFE3) | ![difficulty: beginner](https://img.shields.io/badge/difficulty-beginner-357A3B?style=flat-square&labelColor=1E2A22) |
 | ![type: mini project](https://img.shields.io/badge/type-mini_project-1A5E58?style=flat-square&labelColor=1E2A22) | ![tools: RStudio · here](https://img.shields.io/badge/tools-RStudio_%C2%B7_here-226F87?style=flat-square&labelColor=1E2A22) | ![⚠️: intentionally messy](https://img.shields.io/badge/⚠️-intentionally_messy-B54A33?style=flat-square&labelColor=1E2A22) |
-| ![topic: Project organisation](https://img.shields.io/badge/topic-Project_organisation-1A5E58?style=flat-square&labelColor=1E2A22) | ![duration: 20–30 min](https://img.shields.io/badge/duration-20%E2%80%9330_min-226F87?style=flat-square&labelColor=1E2A22) | [![Licence: CC BY 4.0 for content, MIT for code](https://img.shields.io/badge/CC_BY_4.0_%C2%B7_MIT_code-1E2A22?style=flat-square)](LICENSE.md) |
+| ![topic: Project organisation](https://img.shields.io/badge/topic-Project_organisation-1A5E58?style=flat-square&labelColor=1E2A22) | ![duration: 20 min](https://img.shields.io/badge/duration-20_min-226F87?style=flat-square&labelColor=1E2A22) | [![Licence: CC BY 4.0 for content, MIT for code](https://img.shields.io/badge/CC_BY_4.0_%C2%B7_MIT_code-1E2A22?style=flat-square)](LICENSE.md) |
 
 </div>
 
@@ -26,11 +26,11 @@ This mini-project is part of the **SPROuT Day 1: ORGANISE** session, where you l
 
 ## How to start
 
-Download the project from its [latest release](https://github.com/CUNI-SPRouT/Day1-mini_project/releases/latest): under **Assets**, click **Source code (zip)**, then unzip it. Then open the folder in RStudio and work through the tasks below with your group.
+Work on one laptop per group. Download the project from its [latest release](https://github.com/CUNI-SPRouT/Day1-mini_project/releases/latest): under **Assets**, click **Source code (zip)**, then unzip it. Make the folder an RStudio project: **File > New Project > Existing Directory**, then choose the unzipped folder (in Positron, open the folder with **File > Open Folder**). Then work through the tasks below with your group.
 
 ## 🎯 Objective
 
-Apply everything you learned today to fix a messy research project. Work in groups to transform a poorly organized project into a well-structured, reproducible analysis that can run on any computer.
+Apply everything you learned today to fix a messy research project. Work in your group, on one laptop, to transform a poorly organized project into a well-structured, reproducible analysis that can run on any computer.
 
 ## 📋 The Scenario
 
@@ -71,7 +71,7 @@ The current project has multiple issues that violate Day 1 principles:
 
 ## 🎓 Deliverables
 
-After fixing the project, post to [the Day 1 mini-project thread of the forum](https://cuni-sprout.github.io/go/day1-mini/):
+After fixing the project, post one reply per group to [the Day 1 mini-project thread of the forum](https://cuni-sprout.github.io/go/day1-mini/):
 
 1. **Folder structure** - Run and copy output of:
 
@@ -80,10 +80,35 @@ After fixing the project, post to [the Day 1 mini-project thread of the forum](h
    fs::dir_tree()
    ```
 
+2. **Your fixed script** - Copy the full contents of your fixed `R/myanalysis.R` in a markdown code block:
+
+   ````markdown
+   ```r
+   # Your fixed code here
+   ```
+   ````
+
 ## ⏱️ Time Allocation
 
-- **20 minutes**: Fix the project in groups
-- **5 minutes**: Prepare deliverables
+You have **20 minutes** in class. In your group, aim for the core:
+
+1. Make the folder an RStudio project (see How to start).
+2. Create the folders `Data/Input/`, `R/` and `Outputs/`.
+3. Move `data_file1.csv` and `stuff/measurements.csv` into `Data/Input/`, and `myanalysis.R` into `R/`.
+4. In `R/myanalysis.R`, delete the `setwd()` line and write every file path with `here::here()`, for example `here::here("Data", "Input", "data_file1.csv")`. Change the lines that save files too, so that everything is saved in `Outputs/`.
+5. Restart R (**Session > Restart R**), open `R/myanalysis.R` and click **Source**.
+6. Post the folder tree and your fixed script to the forum (see Deliverables).
+
+**Done when:** after the restart, the script runs to the end and prints `"Analysis complete!"`, and `Outputs/` holds the six files it saves: two figures, three tables and the model summary.
+
+**Go further**, if you have time or after class:
+
+- Record the packages the project needs with `renv::init()`.
+- Move all `library()` calls to the top of the script.
+- Rename the files so that their names say what is inside.
+- Decide what to do with `test.R`, `OLD_backup.csv`, `temp/` and `notes_dont_delete.txt`.
+- Save processed data in `Data/Processed/` instead of `Outputs/`.
+- Write your own `README.md` for the project: what is where and how to run it. These instructions stay online on [the repository page](https://github.com/CUNI-SPRouT/Day1-mini_project).
 
 ## 💡 Tips
 
@@ -112,15 +137,13 @@ After fixing the project, post to [the Day 1 mini-project thread of the forum](h
 
 ### Documentation
 
-- Update README.md with clear information
 - Add comments to explain what each script does
-- Document required packages
-- Explain the analysis workflow
+- A README says what is where and how to run it (see Go further)
 
 ### Collaboration
 
-- Discuss with your group which changes are most important
-- Divide the work: one person on structure, others on scripts
+- Work on one laptop per group. One person types; the others read the instructions, find the paths to change and check each step.
+- Change who types every five minutes, so that everyone has a turn.
 - Focus on Day 1 concepts (organization, portable paths, documentation)
 
 ## 🆘 If You Get Stuck
