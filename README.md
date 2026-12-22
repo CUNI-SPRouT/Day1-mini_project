@@ -26,7 +26,7 @@ This mini-project is part of the **SPROuT Day 1: ORGANISE** session, where you l
 
 ## How to start
 
-Work on one laptop per group. Download the project from its [latest release](https://github.com/CUNI-SPRouT/Day1-mini_project/releases/latest): under **Assets**, click **Source code (zip)**, then unzip it. Make the folder an RStudio project: **File > New Project > Existing Directory**, then choose the unzipped folder (in Positron, open the folder with **File > Open Folder**). Then work through the tasks below with your group.
+Work on one laptop per group. Download the project from its [latest release](https://github.com/CUNI-SPRouT/Day1-mini_project/releases/latest): under **Assets**, click **Source code (zip)**, then unzip it. Make the folder an RStudio project: **File > New Project > Existing Directory**, then choose the unzipped folder (in Positron, open the folder with **File > Open Folder** and create an empty file called `.here` in it, so that `{here}` finds the project). Then work through the tasks below with your group.
 
 ## 🎯 Objective
 
@@ -95,7 +95,7 @@ You have **20 minutes** in class. In your group, aim for the core:
 1. Make the folder an RStudio project (see How to start).
 2. Create the folders `Data/Input/`, `R/` and `Outputs/`.
 3. Move `data_file1.csv` and `stuff/measurements.csv` into `Data/Input/`, and `myanalysis.R` into `R/`.
-4. In `R/myanalysis.R`, delete the `setwd()` line and write every file path with `here::here()`, for example `here::here("Data", "Input", "data_file1.csv")`. Change the lines that save files too, so that everything is saved in `Outputs/`.
+4. In `R/myanalysis.R`, delete the `setwd()` line and write every file path with `here::here()`, for example `here::here("Data", "Input", "data_file1.csv")`. Change the lines that save files too, so that everything is saved in `Outputs/`. The script reads two files and saves six.
 5. Restart R (**Session > Restart R**), open `R/myanalysis.R` and click **Source**.
 6. Post the folder tree and your fixed script to the forum (see Deliverables).
 
